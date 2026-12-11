@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_system_design/main.dart';
+import '../lib/main.dart';
 
 void main() {
   testWidgets('showcase app builds with theme and responsive components', (
@@ -11,7 +11,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(const BootDemoApp());
+    await tester.pumpWidget(const MyApp());
     await tester.pump();
   
     expect(find.text('BootDemoApp'), findsOneWidget);

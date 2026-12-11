@@ -4,6 +4,25 @@ import 'package:flutter/services.dart';
 // ============================================================================
 // FLUTTER BOOT THEME - UNIFIED BOOTSTRAP 5 UI + LIGHT/DARK THEME SYSTEM
 // ============================================================================
+// A single, zero-dependency, drop-in design system & theme engine for Flutter.
+// Combines Bootstrap responsive breakpoints, 12-column grids, spacing,
+// buttons, alerts, badges, cards, and inputs with a full Light/Dark Material 3
+// theme controller that automatically adapts every component to theme changes.
+//
+// Quick Usage Examples:
+//   - App Setup:       theme: themeController.lightTheme, darkTheme: themeController.darkTheme
+//   - Toggle Theme:    themeController.toggleTheme() / ThemeToggleButton()
+//   - Breakpoints:     context.screen.sm, context.screen.md, context.screen.lg
+//   - Theme Access:    context.colors.primary, context.isDarkMode, context.brandColors.success
+//   - Grid System:     BootContainer(child: BootRow(children: [BootCol(xs: 12, md: 6, ...)]))
+//   - Buttons:         BootButton.primary('Save', onPressed: () {}).lg.pill
+//   - Spacing:         BootSpace.gap3, myWidget.p(3), myWidget.px(4)
+//   - Typography:      'Heading'.h1, 'Subtitle'.lead, 'Caption'.textMuted
+// ============================================================================
+
+// ============================================================================
+// 1. COLOR PALETTE, PRESETS & ADAPTIVE SEMANTIC TOKENS
+// ============================================================================
 
 class BootColors {
   BootColors._();
@@ -71,6 +90,7 @@ enum BootVariant {
 }
 
 extension BootVariantResolver on BootVariant {
+  /// Resolves solid variant color (respecting active primary color if available)
   Color color([BuildContext? context]) {
     final isDark =
         context != null && Theme.of(context).brightness == Brightness.dark;
@@ -96,6 +116,7 @@ extension BootVariantResolver on BootVariant {
     }
   }
 
+  /// Contrasting foreground text/icon color for solid backgrounds
   Color onColor([BuildContext? context]) {
     final isDark =
         context != null && Theme.of(context).brightness == Brightness.dark;
@@ -112,6 +133,7 @@ extension BootVariantResolver on BootVariant {
     }
   }
 
+  /// Theme-aware subtle container tint (used for Alerts & Soft Badges)
   Color subtleColor(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     switch (this) {
@@ -136,6 +158,7 @@ extension BootVariantResolver on BootVariant {
     }
   }
 
+  /// Theme-aware emphasis text color for subtle containers
   Color subtleTextColor(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     switch (this) {
@@ -158,6 +181,10 @@ extension BootVariantResolver on BootVariant {
     }
   }
 }
+
+// ============================================================================
+// 2. THEME EXTENSION (Custom Semantic Tokens for Light & Dark Mode)
+// ============================================================================
 
 @immutable
 class AppBrandColors extends ThemeExtension<AppBrandColors> {
@@ -269,6 +296,10 @@ class AppBrandColors extends ThemeExtension<AppBrandColors> {
     );
   }
 }
+
+// ============================================================================
+// 3. UNIVERSAL THEME BUILDER & LIVE THEME CONTROLLER
+// ============================================================================
 
 class BootTheme {
   BootTheme._();
@@ -436,6 +467,7 @@ class BootTheme {
   }
 }
 
+/// Zero-dependency Live Theme Controller (ChangeNotifier)
 class ThemeController extends ChangeNotifier {
   ThemeMode _themeMode;
   Color _primaryColor;
@@ -449,7 +481,10 @@ class ThemeController extends ChangeNotifier {
     String? fontFamily,
   }) : _themeMode = initialMode,
        _primaryColor = initialColor,
+       // Keep the public parameter names while assigning private fields.
+       // ignore: prefer_initializing_formals
        _borderRadius = borderRadius,
+       // ignore: prefer_initializing_formals
        _fontFamily = fontFamily;
 
   ThemeMode get themeMode => _themeMode;
@@ -496,8 +531,10 @@ class ThemeController extends ChangeNotifier {
   }
 }
 
+/// Global ready-to-use singleton controller
 final themeController = ThemeController();
 
+/// Drop-in AppBar icon button to toggle Light/Dark mode
 class ThemeToggleButton extends StatelessWidget {
   final ThemeController? controller;
 
@@ -515,6 +552,10 @@ class ThemeToggleButton extends StatelessWidget {
     );
   }
 }
+
+// ============================================================================
+// 4. SCREEN BREAKPOINTS & UNIFIED BUILDCONTEXT EXTENSIONS
+// ============================================================================
 
 class BootBreakpoints {
   BootBreakpoints._();
@@ -535,6 +576,7 @@ class BootScreen {
   double get width => MediaQuery.sizeOf(context).width;
   double get height => MediaQuery.sizeOf(context).height;
 
+  // Bootstrap min-width breakpoint checks
   bool get xs => width < BootBreakpoints.sm;
   bool get sm => width >= BootBreakpoints.sm;
   bool get md => width >= BootBreakpoints.md;
@@ -542,6 +584,7 @@ class BootScreen {
   bool get xl => width >= BootBreakpoints.xl;
   bool get xxl => width >= BootBreakpoints.xxl;
 
+  // Exact single-tier checks
   bool get onlyXs => width < BootBreakpoints.sm;
   bool get onlySm => width >= BootBreakpoints.sm && width < BootBreakpoints.md;
   bool get onlyMd => width >= BootBreakpoints.md && width < BootBreakpoints.lg;
@@ -549,6 +592,7 @@ class BootScreen {
   bool get onlyXl => width >= BootBreakpoints.xl && width < BootBreakpoints.xxl;
   bool get onlyXxl => width >= BootBreakpoints.xxl;
 
+  // Device convenience helpers
   bool get isMobile => width < BootBreakpoints.md;
   bool get isTablet =>
       width >= BootBreakpoints.md && width < BootBreakpoints.lg;
@@ -565,6 +609,7 @@ class BootScreen {
 }
 
 extension BootThemeContextExtension on BuildContext {
+  // Responsive Breakpoints
   BootScreen get screen => BootScreen(this);
 
   T responsive<T>({required T xs, T? sm, T? md, T? lg, T? xl, T? xxl}) {
@@ -577,6 +622,7 @@ extension BootThemeContextExtension on BuildContext {
     return xs;
   }
 
+  // Theme & Colors
   ThemeData get theme => Theme.of(this);
   ColorScheme get colors => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;
@@ -584,6 +630,10 @@ extension BootThemeContextExtension on BuildContext {
       Theme.of(this).extension<AppBrandColors>() ?? AppBrandColors.light();
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }
+
+// ============================================================================
+// 5. SPACING UTILITIES & WIDGET EXTENSIONS (0-5 Scale: 0, 4, 8, 16, 24, 48)
+// ============================================================================
 
 class BootSpace {
   BootSpace._();
@@ -614,6 +664,7 @@ class BootSpace {
     }
   }
 
+  // EdgeInsets presets
   static const EdgeInsets p0 = EdgeInsets.zero;
   static const EdgeInsets p1 = EdgeInsets.all(s1);
   static const EdgeInsets p2 = EdgeInsets.all(s2);
@@ -629,6 +680,7 @@ class BootSpace {
   static const EdgeInsets py3 = EdgeInsets.symmetric(vertical: s3);
   static const EdgeInsets py4 = EdgeInsets.symmetric(vertical: s4);
 
+  // Gap SizedBoxes
   static const SizedBox gap1 = SizedBox(width: s1, height: s1);
   static const SizedBox gap2 = SizedBox(width: s2, height: s2);
   static const SizedBox gap3 = SizedBox(width: s3, height: s3);
@@ -681,6 +733,10 @@ extension BootWidgetUtilities on Widget {
 
   Widget dNone(bool hide) => hide ? const SizedBox.shrink() : this;
 }
+
+// ============================================================================
+// 6. RESPONSIVE 12-COLUMN GRID SYSTEM (BootContainer, BootRow, BootCol)
+// ============================================================================
 
 class BootContainer extends StatelessWidget {
   final Widget child;
@@ -805,6 +861,10 @@ class BootRow extends StatelessWidget {
   }
 }
 
+// ============================================================================
+// 7. TYPOGRAPHY (BootText & String Extensions `.h1`, `.lead`, `.textMuted`)
+// ============================================================================
+
 class BootText {
   BootText._();
 
@@ -904,6 +964,10 @@ extension BootStringTypography on String {
   Text get textMuted => BootText.muted(this);
 }
 
+// ============================================================================
+// 8. BUTTONS (`BootButton` with `.sm`, `.lg`, `.outline`, `.block`, `.pill`)
+// ============================================================================
+
 class BootButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
@@ -988,6 +1052,7 @@ class BootButton extends StatelessWidget {
     this.icon,
   }) : variant = BootVariant.warning;
 
+  // Chainable Modifier Getters
   BootButton get sm => _copyWith(size: BootSize.sm);
   BootButton get md => _copyWith(size: BootSize.md);
   BootButton get lg => _copyWith(size: BootSize.lg);
@@ -1106,6 +1171,10 @@ class BootButton extends StatelessWidget {
     return isBlock ? SizedBox(width: double.infinity, child: btn) : btn;
   }
 }
+
+// ============================================================================
+// 9. ALERTS, BADGES, CARDS & FORM INPUTS (Theme-Aware)
+// ============================================================================
 
 class BootAlert extends StatefulWidget {
   final String message;
@@ -1333,7 +1402,7 @@ class BootCard extends StatelessWidget {
               ),
               child: header,
             ),
-          if (image != null) image!,
+          ?image,
           Padding(padding: const EdgeInsets.all(16), child: body),
           if (footer != null)
             Container(
@@ -1423,6 +1492,10 @@ class BootInput extends StatelessWidget {
     );
   }
 }
+
+// ============================================================================
+// 10. PROGRESS BARS, SPINNERS & THEME-AWARE MODALS
+// ============================================================================
 
 class BootProgress extends StatelessWidget {
   final double value;

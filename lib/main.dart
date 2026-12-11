@@ -1,31 +1,29 @@
 import 'package:flutter/material.dart';
+
 import 'theme/flutter_boot_theme.dart';
-import 'screens/home_screen.dart';
+import 'routes.dart';
 
 void main() {
-  // Optional: Customize initial brand color, radius, or theme mode
-  // themeController.setPrimaryColor(BootColors.indigo);
-  // themeController.setThemeMode(ThemeMode.light);
-  runApp(const BootDemoApp());
+  runApp(const MyApp());
 }
 
-class BootDemoApp extends StatelessWidget {
-  const BootDemoApp({super.key});
+/// Root widget: wires up flutter_boot_theme + live ThemeController + routes.
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // ListenableBuilder automatically rebuilds MaterialApp when
-    // themeController.toggleTheme(), setPrimaryColor(), or setBorderRadius() is called.
     return ListenableBuilder(
       listenable: themeController,
       builder: (context, _) {
         return MaterialApp(
-          title: 'Flutter Boot Theme Demo',
+          title: 'Responsive Layout',
           debugShowCheckedModeBanner: false,
           theme: themeController.lightTheme,
           darkTheme: themeController.darkTheme,
           themeMode: themeController.themeMode,
-          home: const HomeScreen(),
+          initialRoute: AppRoutes.home,
+          routes: AppRoutes.routes,
         );
       },
     );
