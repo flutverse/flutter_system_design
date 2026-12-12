@@ -18,14 +18,14 @@ class NavItem {
 const List<NavItem> kNavItems = [
   NavItem(label: 'Home', icon: Icons.home_outlined, selectedIcon: Icons.home),
   NavItem(
-    label: 'Explore',
-    icon: Icons.explore_outlined,
-    selectedIcon: Icons.explore,
+    label: 'Page One',
+    icon: Icons.book,
+    selectedIcon: Icons.bookmark,
   ),
   NavItem(
-    label: 'Notifications',
-    icon: Icons.notifications_outlined,
-    selectedIcon: Icons.notifications,
+    label: 'Page Two',
+    icon: Icons.bookmark_border_sharp,
+    selectedIcon: Icons.bookmark,
   ),
   NavItem(
     label: 'Profile',

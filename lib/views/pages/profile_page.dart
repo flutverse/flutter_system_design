@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutterui/design_helper/07.responsive/responsive_page.dart';
+import 'package:flutterui/controllers/responsive_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});

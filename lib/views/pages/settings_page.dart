@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../design_helper/10.responsive_boot_theme/responsive_boot_theme.dart';
+import '../../controllers/responsive_helper.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});

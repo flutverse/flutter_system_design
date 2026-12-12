@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../10.responsive_boot_theme/responsive_boot_theme.dart';
-
+import 'responsive_helper.dart';
 class ResponsivePage extends StatelessWidget {
   const ResponsivePage({super.key, required this.title});
 

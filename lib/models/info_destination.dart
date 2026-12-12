@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutterui/views/pages/information_page.dart';
 
 class InfoDestination {

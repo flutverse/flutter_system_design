@@ -7,7 +7,7 @@ class TopNavigation extends StatelessWidget implements PreferredSizeWidget {
   const TopNavigation({
     super.key,
     required this.onPageSelected,
-    this.title = 'Responsive Layout',
+    this.title = 'Company Name',
     this.actions = const [],
   });
 
@@ -60,10 +60,7 @@ class TopNavigation extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class _TopNavButton extends StatelessWidget {
-  const _TopNavButton({
-    required this.destination,
-    required this.onTap,
-  });
+  const _TopNavButton({required this.destination, required this.onTap});
 
   final InfoDestination destination;
   final VoidCallback onTap;
@@ -83,26 +80,16 @@ class _TopNavButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border(
-              bottom: BorderSide(
-                color: Colors.transparent,
-                width: 2.5,
-              ),
+              bottom: BorderSide(color: Colors.transparent, width: 2.5),
             ),
           ),
           child: Row(
             children: [
-              Icon(
-                destination.icon,
-                size: 18,
-                color: color,
-              ),
+              Icon(destination.icon, size: 18, color: color),
               const SizedBox(width: 8),
               Text(
                 destination.label,
-                style: TextStyle(
-                  color: color,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(color: color, fontWeight: FontWeight.w500),
               ),
             ],
           ),

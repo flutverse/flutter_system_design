@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutterui/controllers/home_controller.dart';
 import 'package:flutterui/models/info_destination.dart';
 import 'package:flutterui/models/nav_item.dart';
-import '../design_helper/10.responsive_boot_theme/responsive_boot_theme.dart';
 import 'package:flutterui/views/navigation/bottom_nav.dart';
 import 'package:flutterui/views/navigation/left_drawer.dart';
 import 'package:flutterui/views/navigation/nav_rail.dart';
 import 'package:flutterui/views/navigation/top_nav.dart';
-import 'package:flutterui/views/pages/explore_page.dart';
+import 'package:flutterui/views/pages/pageOne.dart';
 import 'package:flutterui/views/pages/home_page.dart';
-import 'package:flutterui/views/pages/notifications_page.dart';
+import 'package:flutterui/views/pages/pageTwo.dart';
 import 'package:flutterui/views/pages/profile_page.dart';
 import 'package:flutterui/views/pages/settings_page.dart';
+import '../design_helper/10.responsive_boot_theme/responsive_boot_theme.dart';
+import '../controllers/responsive_helper.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -25,8 +26,8 @@ class _HomeViewState extends State<HomeView> {
 
   static const List<Widget> _pages = [
     HomePage(),
-    ExplorePage(),
-    NotificationsPage(),
+    PageOne(),
+    PageTwo(),
     ProfilePage(),
     SettingsPage(),
   ];
