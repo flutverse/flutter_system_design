@@ -14,9 +14,9 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pump();
   
-    expect(find.text('BootDemoApp'), findsOneWidget);
-    expect(find.text('Bootstrap + Material 3 System'), findsOneWidget);
-    expect(find.text('Responsive 12-Column Grid'), findsOneWidget);
+    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Home Page Content'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

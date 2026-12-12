@@ -23,6 +23,8 @@ dependencies:
   video_player: ^2.14.0
   syncfusion_flutter_pdfviewer: ^35.1.37
   xml: ^7.0.1
+  getwidget: ^7.0.2
+  webview_flutter: ^4.14.1
 
 dev_dependencies:
   flutter_test:
@@ -32,7 +34,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/audio/sample.wav
+    - assets/audios/sample.wav
     - assets/documents/sample.pdf
     - assets/documents/sample.docx
     - assets/documents/sample.pptx

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../pages/information_page.dart';
+import 'package:flutterui/views/pages/information_page.dart';
 
 class InfoDestination {
   const InfoDestination({

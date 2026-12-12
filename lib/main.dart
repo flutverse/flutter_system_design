@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'theme/flutter_boot_theme.dart';
-import 'routes.dart';
+import 'design_helper/10.responsive_boot_theme/responsive_boot_theme.dart';
+import 'app/routes.dart';
 
 void main() {
   runApp(const MyApp());
