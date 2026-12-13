@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+
+class ContactPage extends StatefulWidget {
+  const ContactPage({super.key});
+
+  @override
+  State<ContactPage> createState() => _ContactPageState();
+}
+
+class _ContactPageState extends State<ContactPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      'About Page Content',
+      style: Theme.of(context).textTheme.headlineMedium,
+    );
+  }
+}

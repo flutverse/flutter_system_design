@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'design_helper/10.responsive_boot_theme/responsive_boot_theme.dart';
-import 'app/routes.dart';
+import 'tools/design_system/theme.dart';
+import 'config/app/routing.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,6 +23,7 @@ class MyApp extends StatelessWidget {
           themeMode: themeController.themeMode,
           initialRoute: AppRoutes.home,
           routes: AppRoutes.routes,
+          onUnknownRoute: AppRouting.onUnknownRoute,
         );
       },
     );

@@ -1,17 +1,25 @@
-# flutter_system_design
+1. **How your application should communicate**
 
-A new Flutter project.
+**main.dart**
 
-## Getting Started
+Theme + Routing
 
-This project is a starting point for a Flutter application.
+**routing.dart**
 
-A few resources to get you started if this is your first Flutter project:
+Initial route: `<span>/</span>`
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**platform****_****home.dart**
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Platform layout selection
+
+**platform****_****detector.dart**
+
+Detect operating system
+
+**Platform-specific layout**
+
+Android / iOS / Windows / Linux / macOS / Fuchsia / Web
+
+**responsive.dart**
+
+Arrange content according to screen size and orientation

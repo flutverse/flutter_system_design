@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/main.dart';
+import 'package:flutterui/main.dart';
 
 void main() {
   testWidgets('showcase app builds with theme and responsive components', (
@@ -14,9 +14,8 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pump();
   
-    expect(find.text('Home'), findsWidgets);
-    expect(find.text('Home Page Content'), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Android Layout'), findsOneWidget);
+    expect(find.text('Open Notifications'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
