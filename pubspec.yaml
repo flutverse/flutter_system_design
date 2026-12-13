@@ -26,6 +26,7 @@ dependencies:
   getwidget: ^7.0.2
   webview_flutter: ^4.14.1
   shared_preferences: ^2.5.6
+  window_manager: ^0.6.0
 
 dev_dependencies:
   flutter_test:
