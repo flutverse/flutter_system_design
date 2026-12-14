@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../features/views/Layout/androidLayout.dart';
-import '../../features/views/Layout/iosLayout.dart';
-import '../../features/views/Layout/windowsLayout.dart';
-import '../../features/views/Layout/macLayout.dart';
-import '../../features/views/Layout/linuxLayout.dart';
-import '../../features/views/Layout/fuchsiaLayout.dart';
-import '../../features/views/Layout/webLayout.dart';
+import '../../features/views/Layout/platforms/androidLayout.dart';
+import '../../features/views/Layout/platforms/iosLayout.dart';
+import '../../features/views/Layout/platforms/windowsLayout.dart';
+import '../../features/views/Layout/platforms/macLayout.dart';
+import '../../features/views/Layout/platforms/linuxLayout.dart';
+import '../../features/views/Layout/platforms/fuchsiaLayout.dart';
+import '../../features/views/Layout/platforms/webLayout.dart';
 
 enum AppPlatform { web, android, ios, windows, linux, macos, fuchsia, unknown }
 

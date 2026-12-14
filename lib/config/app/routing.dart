@@ -10,7 +10,7 @@ import '../../features/views/Layout/pages/profile.dart';
 import '../../features/views/Layout/pages/settings.dart';
 import '../../features/views/Layout/pages/termsConditions.dart';
 
-import '../platform/platformDetector.dart';
+import '../platform_config/platformDetector.dart';
 
 /// =============================================================
 /// APPLICATION ROUTES

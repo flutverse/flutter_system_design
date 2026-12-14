@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'config/app/routing.dart';
-import 'config/platform/platformDetector.dart';
-import 'config/platform/desktopSizeService.dart';
+import 'config/platform_config/platformDetector.dart';
+import 'config/platform_config/desktopSizeService.dart';
 import 'tools/design_system/theme.dart';
 
 Future<void> main() async {
@@ -53,18 +53,20 @@ class MaterialRootApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return AnimatedBuilder(
+      animation: themeController,
+      builder: (context, _) => MaterialApp(
       title: 'Flutter System Design UI',
       debugShowCheckedModeBanner: false,
 
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      theme: themeController.lightTheme,
+      darkTheme: themeController.darkTheme,
+      themeMode: themeController.themeMode,
 
       initialRoute: AppRoutes.responsiveHome,
       routes: AppRouting.routes,
       onUnknownRoute: AppRouting.onUnknownRoute,
-    );
+    ));
   }
 }
 
@@ -77,7 +79,9 @@ class IOSApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CupertinoApp(
+    return AnimatedBuilder(
+      animation: themeController,
+      builder: (context, _) => CupertinoApp(
       title: 'Flutter System Design UI',
       debugShowCheckedModeBanner: false,
 
@@ -93,15 +97,18 @@ class IOSApp extends StatelessWidget {
       // Keep Material widgets usable inside Cupertino pages.
       // Also synchronize their theme with system brightness.
       builder: (context, child) {
-        final brightness =
+        final systemBrightness =
             MediaQuery.maybeOf(context)?.platformBrightness ??
             WidgetsBinding.instance.platformDispatcher.platformBrightness;
+        final isDark = themeController.themeMode == ThemeMode.system
+            ? systemBrightness == Brightness.dark
+            : themeController.themeMode == ThemeMode.dark;
 
         return Theme(
-          data: brightness == Brightness.dark ? AppTheme.dark : AppTheme.light,
+          data: isDark ? themeController.darkTheme : themeController.lightTheme,
           child: child ?? const SizedBox.shrink(),
         );
       },
-    );
+    ));
   }
 }

@@ -17,10 +17,12 @@ class DesktopSizeService {
   /// Initializes desktop window settings.
   static Future<void> initialize() async {
     // Do not apply desktop settings to Web or mobile.
-    if (kIsWeb ||
-        defaultTargetPlatform != TargetPlatform.windows ||
-        defaultTargetPlatform != TargetPlatform.linux ||
-        defaultTargetPlatform != TargetPlatform.macOS) {
+    final isDesktop =
+        defaultTargetPlatform == TargetPlatform.windows ||
+        defaultTargetPlatform == TargetPlatform.linux ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+
+    if (kIsWeb || !isDesktop) {
       return;
     }
 

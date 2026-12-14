@@ -14,8 +14,8 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pump();
   
-    expect(find.text('Android Layout'), findsOneWidget);
-    expect(find.text('Open Notifications'), findsOneWidget);
+    expect(find.text('Android Dashboard'), findsOneWidget);
+    expect(find.text('Welcome Back!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
