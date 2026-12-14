@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../config/app/routing.dart';
-import 'navigation_models.dart';
+import '../../../models/navigation_models.dart';
 
 class AppSideRailSM extends StatelessWidget {
   final int selectedIndex;

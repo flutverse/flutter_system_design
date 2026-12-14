@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'navigation_models.dart';
+import '../../../models/navigation_models.dart';
 
 class AppTopNav extends StatelessWidget {
   final int selectedIndex;

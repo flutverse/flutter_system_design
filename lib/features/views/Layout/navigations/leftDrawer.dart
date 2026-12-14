@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../config/app/routing.dart';
-import 'navigation_models.dart';
+import '../../../models/navigation_models.dart';
 
 class AppLeftDrawer extends StatelessWidget {
   const AppLeftDrawer({super.key});

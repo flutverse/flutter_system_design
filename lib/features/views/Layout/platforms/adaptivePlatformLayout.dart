@@ -6,7 +6,7 @@ import '../navigations/rightDrawer.dart';
 import '../navigations/sideRailSM.dart';
 import '../navigations/sideRaimLG.dart';
 import '../navigations/topNav.dart';
-import '../navigations/navigation_models.dart';
+import '../../../models/navigation_models.dart';
 
 /// Shared responsive shell. Platform files select a presentation profile;
 /// this widget keeps navigation behavior and destinations consistent.

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../tabs/home.dart';
-import '../tabs/tabOne.dart';
-import '../tabs/tabTwo.dart';
-import '../tabs/tabThree.dart';
-import '../tabs/tabFour.dart';
+import '../views/Layout/tabs/home.dart';
+import '../views/Layout/tabs/tabOne.dart';
+import '../views/Layout/tabs/tabTwo.dart';
+import '../views/Layout/tabs/tabThree.dart';
+import '../views/Layout/tabs/tabFour.dart';
 
 class AppTab {
   final String label;
