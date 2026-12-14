@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
-import '../../features/views/Layout/pages/about.dart';
-import '../../features/views/Layout/pages/contact.dart';
-import '../../features/views/Layout/pages/helps.dart';
-import '../../features/views/Layout/pages/notFound.dart';
-import '../../features/views/Layout/pages/notification.dart';
-import '../../features/views/Layout/pages/privacyPolicy.dart';
-import '../../features/views/Layout/pages/profile.dart';
-import '../../features/views/Layout/pages/settings.dart';
-import '../../features/views/Layout/pages/termsConditions.dart';
+import '../../features/views/Layout/component/pages/about.dart';
+import '../../features/views/Layout/component/pages/contact.dart';
+import '../../features/views/Layout/component/pages/helps.dart';
+import '../../features/views/Layout/component/pages/notFound.dart';
+import '../../features/views/Layout/component/pages/notification.dart';
+import '../../features/views/Layout/component/pages/privacyPolicy.dart';
+import '../../features/views/Layout/component/pages/profile.dart';
+import '../../features/views/Layout/component/pages/settings.dart';
+import '../../features/views/Layout/component/pages/termsConditions.dart';
 
 import '../platform_config/platformDetector.dart';
 
@@ -66,9 +68,10 @@ class AppRouting {
 
   /// Handle unknown routes.
   static Route<dynamic> onUnknownRoute(RouteSettings settings) {
-    return MaterialPageRoute<void>(
-      settings: settings,
-      builder: (_) => const NotFoundPage(),
-    );
+    final builder = (_) => const NotFoundPage();
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      return CupertinoPageRoute<void>(settings: settings, builder: builder);
+    }
+    return MaterialPageRoute<void>(settings: settings, builder: builder);
   }
 }

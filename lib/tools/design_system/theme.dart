@@ -489,7 +489,7 @@ class ThemeController extends ChangeNotifier {
   );
 
   void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.dark
+    _themeMode = _themeMode == ThemeMode.system
         ? ThemeMode.light
         : ThemeMode.dark;
     notifyListeners();
@@ -544,7 +544,6 @@ extension BootThemeContextExtension on BuildContext {
       Theme.of(this).extension<AppBrandColors>() ?? AppBrandColors.light();
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }
-
 
 /// Backwards-compatible facade for projects that already use `AppTheme.light`
 /// and `AppTheme.dark`. Both getters use the single BootTheme builder above.
