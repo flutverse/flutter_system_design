@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../../models/navigationCatalog.dart';
 
-class DemoLeftDrawer extends StatelessWidget {
-  const DemoLeftDrawer({super.key});
+class DemoDrawer extends StatelessWidget {
+  const DemoDrawer({super.key});
   @override
   Widget build(BuildContext context) => Drawer(
     child: SafeArea(

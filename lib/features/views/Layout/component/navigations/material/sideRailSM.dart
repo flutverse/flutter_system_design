@@ -26,14 +26,6 @@ class DemoSideRailSM extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: IconButton(
-              tooltip: extended ? 'Collapse navigation' : 'Expand navigation',
-              onPressed: onToggle,
-              icon: Icon(extended ? Icons.menu_open : Icons.menu),
-            ),
-          ),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,

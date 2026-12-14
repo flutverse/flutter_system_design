@@ -18,7 +18,7 @@ class _MacLayoutState extends State<MacLayout> {
       final narrow = c.maxWidth < 850;
       return Scaffold(
         key: _scaffoldKey,
-        drawer: const DemoLeftDrawer(),
+        drawer: const DemoDrawer(),
         endDrawer: const DemoChatDrawer(),
         body: SafeArea(
           child: Column(

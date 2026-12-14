@@ -18,7 +18,7 @@ class _WindowsLayoutState extends State<WindowsLayout> {
       final narrow = c.maxWidth < 900;
       return Scaffold(
         key: _scaffoldKey,
-        drawer: const DemoLeftDrawer(),
+        drawer: const DemoDrawer(),
         endDrawer: const DemoChatDrawer(),
         appBar: DemoAppBar(
           onChat: () => _scaffoldKey.currentState?.openEndDrawer(),

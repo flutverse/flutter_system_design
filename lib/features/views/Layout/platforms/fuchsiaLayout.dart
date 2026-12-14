@@ -21,7 +21,7 @@ class _FuchsiaLayoutState extends State<FuchsiaLayout> {
         appBar: DemoAppBar(
           onChat: () => _scaffoldKey.currentState?.openEndDrawer(),
         ),
-        drawer: const DemoLeftDrawer(),
+        drawer: const DemoDrawer(),
         endDrawer: const DemoChatDrawer(),
         body: Row(
           children: [

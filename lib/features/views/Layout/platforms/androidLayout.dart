@@ -24,7 +24,7 @@ class _AndroidLayoutState extends State<AndroidLayout> {
         appBar: DemoAppBar(
           onChat: () => _scaffoldKey.currentState?.openEndDrawer(),
         ),
-        drawer: const DemoLeftDrawer(),
+        drawer: const DemoDrawer(),
         endDrawer: const DemoChatDrawer(),
         body: Row(
           children: [

@@ -35,11 +35,23 @@ class AppPageItem {
 
 const List<AppPageItem> appPageItems = [
   AppPageItem('Profile', Icons.person_outline, AppRoutes.profile),
-  AppPageItem('Notifications', Icons.notifications_none, AppRoutes.notification),
+  AppPageItem(
+    'Notifications',
+    Icons.notifications_none,
+    AppRoutes.notification,
+  ),
   AppPageItem('Settings', Icons.settings_outlined, AppRoutes.settings),
   AppPageItem('About', Icons.info_outline, AppRoutes.about),
   AppPageItem('Contact', Icons.contact_support_outlined, AppRoutes.contact),
   AppPageItem('Help', Icons.help_outline, AppRoutes.help),
-  AppPageItem('Privacy Policy', Icons.privacy_tip_outlined, AppRoutes.privacyPolicy),
-  AppPageItem('Terms & Conditions', Icons.description_outlined, AppRoutes.termsConditions),
+  AppPageItem(
+    'Privacy Policy',
+    Icons.privacy_tip_outlined,
+    AppRoutes.privacyPolicy,
+  ),
+  AppPageItem(
+    'Terms & Conditions',
+    Icons.description_outlined,
+    AppRoutes.termsConditions,
+  ),
 ];
