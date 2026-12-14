@@ -450,9 +450,14 @@ class BootTheme {
   }
 }
 
-/// Zero-dependency Live Theme Controller (ChangeNotifier)
+
+/// ============================================================
+/// CENTRAL THEME CONTROLLER
+/// ============================================================
+
 class ThemeController extends ChangeNotifier {
   ThemeMode _themeMode;
+
   Color _primaryColor;
   double _borderRadius;
   final String? _fontFamily;
@@ -464,17 +469,20 @@ class ThemeController extends ChangeNotifier {
     String? fontFamily,
   }) : _themeMode = initialMode,
        _primaryColor = initialColor,
-       // Keep the public parameter names while assigning private fields.
-       // ignore: prefer_initializing_formals
        _borderRadius = borderRadius,
-       // ignore: prefer_initializing_formals
        _fontFamily = fontFamily;
 
+  // ==========================================================
+  // GETTERS
+  // ==========================================================
+
   ThemeMode get themeMode => _themeMode;
+
   Color get primaryColor => _primaryColor;
+
   double get borderRadius => _borderRadius;
+
   String? get fontFamily => _fontFamily;
-  bool get isDark => _themeMode == ThemeMode.dark;
 
   ThemeData get lightTheme => BootTheme.light(
     primary: _primaryColor,
@@ -488,33 +496,73 @@ class ThemeController extends ChangeNotifier {
     fontFamily: _fontFamily,
   );
 
-  void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.system
-        ? ThemeMode.light
-        : ThemeMode.dark;
-    notifyListeners();
+  // Actual currently displayed brightness.
+  bool get isDark {
+    if (_themeMode == ThemeMode.dark) return true;
+    if (_themeMode == ThemeMode.light) return false;
+
+    return WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+        Brightness.dark;
   }
+
+  // ==========================================================
+  // THEME MODE
+  // ==========================================================
 
   void setThemeMode(ThemeMode mode) {
     if (_themeMode == mode) return;
+
     _themeMode = mode;
     notifyListeners();
   }
 
+  // ==========================================================
+  // TOGGLE LIGHT / DARK
+  // ==========================================================
+
+  void toggleTheme({Brightness? currentBrightness}) {
+    final currentlyDark = currentBrightness == null
+        ? isDark
+        : currentBrightness == Brightness.dark;
+
+    setThemeMode(currentlyDark ? ThemeMode.light : ThemeMode.dark);
+  }
+
+  // ==========================================================
+  // RESET TO SYSTEM
+  // ==========================================================
+
+  void resetToSystem() {
+    setThemeMode(ThemeMode.system);
+  }
+
+  // ==========================================================
+  // CUSTOM PRIMARY COLOR
+  // ==========================================================
+
   void setPrimaryColor(Color color) {
     if (_primaryColor == color) return;
+
     _primaryColor = color;
     notifyListeners();
   }
 
+  // ==========================================================
+  // BORDER RADIUS
+  // ==========================================================
+
   void setBorderRadius(double radius) {
     if (_borderRadius == radius) return;
+
     _borderRadius = radius;
     notifyListeners();
   }
 }
 
-/// Global ready-to-use singleton controller
+/// ============================================================
+/// SINGLE GLOBAL CONTROLLER
+/// ============================================================
+
 final themeController = ThemeController();
 
 /// Drop-in AppBar icon button to toggle Light/Dark mode

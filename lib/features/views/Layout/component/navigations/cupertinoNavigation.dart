@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show BottomNavigationBarItem;
-import '../../../../../models/navigationCatalog.dart';
+// import 'package:flutter/material.dart' show BottomNavigationBarItem;
+import '../../../../models/navigationCatalog.dart';
 
 class DemoCupertinoTabBar extends StatelessWidget {
   final int selectedIndex;

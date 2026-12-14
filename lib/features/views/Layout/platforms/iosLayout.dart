@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Brightness, ThemeMode;
+import 'package:flutter/material.dart' show Brightness, Theme;
 import '../../../../tools/design_system/theme.dart';
 import '../../../../config/app/routing.dart';
 import '../../../models/navigationCatalog.dart';
-import '../component/navigations/cupertino/cupertinoNavigation.dart';
+import '../../Layout/component/navigations/cupertinoNavigation.dart';
 
-/// iOS uses native Cupertino controls. iPhone uses a tab bar; iPad uses a sidebar.
 class IOSLayout extends StatefulWidget {
   const IOSLayout({super.key});
+
   @override
   State<IOSLayout> createState() => _IOSLayoutState();
 }
@@ -16,64 +16,87 @@ class _IOSLayoutState extends State<IOSLayout> {
   int _selectedTab = 0;
   bool _showPages = false;
 
-  void _selectTab(int index) => setState(() {
-    _selectedTab = index;
-    _showPages = false;
-  });
+  void _selectTab(int index) {
+    setState(() {
+      _selectedTab = index;
+      _showPages = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isPhone = constraints.maxWidth < 700;
-        final isDark =
-            themeController.themeMode == ThemeMode.dark ||
-            (themeController.themeMode == ThemeMode.system &&
-                MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+
+        // Read the actual active brightness from the application theme.
+        final isDark = Theme.of(context).brightness == Brightness.dark;
 
         return CupertinoPageScaffold(
           backgroundColor: CupertinoColors.systemGroupedBackground.resolveFrom(
             context,
           ),
+
           navigationBar: CupertinoNavigationBar(
             middle: const Text('Demo Software'),
+
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                // Theme control
                 CupertinoButton(
                   padding: EdgeInsets.zero,
-                  onPressed: themeController.toggleTheme,
+                  onPressed: () {
+                    themeController.toggleTheme(
+                      currentBrightness: isDark
+                          ? Brightness.dark
+                          : Brightness.light,
+                    );
+                  },
                   child: Icon(
                     isDark ? CupertinoIcons.sun_max : CupertinoIcons.moon,
                   ),
                 ),
+
+                // Profile
                 CupertinoButton(
                   padding: EdgeInsets.zero,
-                  onPressed: () => Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).pushNamed(AppRoutes.profile),
+                  onPressed: () {
+                    Navigator.of(
+                      context,
+                      rootNavigator: true,
+                    ).pushNamed(AppRoutes.profile);
+                  },
                   child: const Icon(CupertinoIcons.person_crop_circle),
                 ),
+
+                // Notifications
                 CupertinoButton(
                   padding: EdgeInsets.zero,
-                  onPressed: () => Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).pushNamed(AppRoutes.notification),
+                  onPressed: () {
+                    Navigator.of(
+                      context,
+                      rootNavigator: true,
+                    ).pushNamed(AppRoutes.notification);
+                  },
                   child: const Icon(CupertinoIcons.bell),
                 ),
+
+                // Chat
                 CupertinoButton(
                   padding: EdgeInsets.zero,
-                  onPressed: () => showCupertinoModalPopup<void>(
-                    context: context,
-                    builder: (_) => const DemoCupertinoChat(),
-                  ),
+                  onPressed: () {
+                    showCupertinoModalPopup<void>(
+                      context: context,
+                      builder: (_) => const DemoCupertinoChat(),
+                    );
+                  },
                   child: const Icon(CupertinoIcons.chat_bubble),
                 ),
               ],
             ),
           ),
+
           child: SafeArea(
             top: false,
             child: Column(
@@ -100,6 +123,7 @@ class _IOSLayoutState extends State<IOSLayout> {
                                     ),
                                   ),
                                 ),
+
                                 for (var i = 0; i < appTabItems.length; i++)
                                   CupertinoButton(
                                     padding: const EdgeInsets.symmetric(
@@ -127,6 +151,7 @@ class _IOSLayoutState extends State<IOSLayout> {
                                       ],
                                     ),
                                   ),
+
                                 const Padding(
                                   padding: EdgeInsets.fromLTRB(18, 20, 12, 8),
                                   child: Text(
@@ -136,13 +161,17 @@ class _IOSLayoutState extends State<IOSLayout> {
                                     ),
                                   ),
                                 ),
+
                                 CupertinoButton(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 16,
                                     vertical: 12,
                                   ),
-                                  onPressed: () =>
-                                      setState(() => _showPages = true),
+                                  onPressed: () {
+                                    setState(() {
+                                      _showPages = true;
+                                    });
+                                  },
                                   child: Row(
                                     children: [
                                       const Icon(CupertinoIcons.list_bullet),
@@ -159,16 +188,19 @@ class _IOSLayoutState extends State<IOSLayout> {
                                     ],
                                   ),
                                 ),
+
                                 for (final page in appPageItems)
                                   CupertinoButton(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 16,
                                       vertical: 10,
                                     ),
-                                    onPressed: () => Navigator.of(
-                                      context,
-                                      rootNavigator: true,
-                                    ).pushNamed(page.route),
+                                    onPressed: () {
+                                      Navigator.of(
+                                        context,
+                                        rootNavigator: true,
+                                      ).pushNamed(page.route);
+                                    },
                                     child: Row(
                                       children: [
                                         const Icon(CupertinoIcons.doc_text),
@@ -189,6 +221,7 @@ class _IOSLayoutState extends State<IOSLayout> {
                             ),
                           ),
                         ),
+
                       Expanded(
                         child: _showPages
                             ? const DemoCupertinoPageList()
@@ -202,6 +235,8 @@ class _IOSLayoutState extends State<IOSLayout> {
                     ],
                   ),
                 ),
+
+                // Native iPhone tab bar
                 if (isPhone)
                   DemoCupertinoTabBar(
                     selectedIndex: _selectedTab,
