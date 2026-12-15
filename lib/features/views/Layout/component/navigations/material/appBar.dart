@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../../config/app/routing.dart';
 import '../../../../../../tools/design_system/theme.dart';
+
 // import '../../../../../models/navigationCatalog.dart';
 
 class DemoAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -10,6 +11,7 @@ class DemoAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
   @override
   Widget build(BuildContext context) => AppBar(
+    backgroundColor: Colors.teal,
     title: const Text(
       'Demo Software',
       style: TextStyle(fontWeight: FontWeight.w700),

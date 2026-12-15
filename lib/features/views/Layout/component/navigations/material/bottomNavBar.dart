@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../models/navigationCatalog.dart';
+
 class DemoBottomNavigation extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
@@ -10,6 +11,7 @@ class DemoBottomNavigation extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => NavigationBar(
+    backgroundColor: Colors.teal,
     selectedIndex: selectedIndex,
     onDestinationSelected: onSelected,
     destinations: [
@@ -18,12 +20,13 @@ class DemoBottomNavigation extends StatelessWidget {
     ],
   );
 }
+
 class DemoTabContent extends StatelessWidget {
   final int selectedIndex;
   const DemoTabContent({super.key, required this.selectedIndex});
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(20),
+    padding: const EdgeInsets.all(10),
     child: appTabItems[selectedIndex].builder(context),
   );
 }

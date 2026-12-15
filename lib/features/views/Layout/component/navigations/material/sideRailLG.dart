@@ -15,6 +15,7 @@ class DemoSideRailLG extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => AnimatedContainer(
+    // color: Colors.teal,
     duration: const Duration(milliseconds: 180),
     width: expanded ? 258 : 78,
     decoration: BoxDecoration(

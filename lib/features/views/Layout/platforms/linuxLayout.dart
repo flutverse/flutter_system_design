@@ -18,7 +18,7 @@ class _LinuxLayoutState extends State<LinuxLayout> {
       final narrow = c.maxWidth < 820;
       return Scaffold(
         key: _scaffoldKey,
-        drawer: const DemoDrawer(),
+        // drawer: const DemoDrawer(),
         endDrawer: const DemoChatDrawer(),
         appBar: DemoAppBar(
           onChat: () => _scaffoldKey.currentState?.openEndDrawer(),
